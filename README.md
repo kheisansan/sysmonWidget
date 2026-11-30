@@ -106,6 +106,17 @@ JSON をダウンロードした場合は、中の `client_id` / `client_secret`
 
 Client ID / Secret とトークンは OS の資格情報ストアに保存します。`settings.ini` には書きません（旧バージョンで ini に平文保存していた場合は、起動時に自動で移行して ini から削除します）。Windows では Credential Manager 上の値をさらに DPAPI でユーザー単位に保護します。
 
+### Google Workspace API の使用量・ポリシー
+
+本アプリは **AI エージェントではなく**、デスクトップから Gmail REST API（`gmail.readonly`）を直接呼ぶ一般クライアントです。個人のポーリング用途では [Standard ティア](https://developers.google.com/workspace/guides/quota-usage-tiers)（無料・公開のレート制限）の範囲に収まる想定です。Cloud Console の [API とサービス](https://console.cloud.google.com/apis/dashboard) でプロジェクトの使用量を確認できます。
+
+対応が必要になるケース:
+
+- **Standard の割り当てを超える** … [Scaled ティア](https://developers.google.com/workspace/guides/quota-usage-tiers) の検討、または更新間隔の見直し
+- **エージェント化して Workspace データにアクセスする** … 2027 年 2 月 1 日以降、REST 直呼びではなく [Google Workspace MCP](https://developers.google.com/workspace/guides/build-mcp-servers)（または CLI）経由が必須。その場合は MCP 対応と、必要なら Scaled ティアの選択が必要です
+
+何もしない場合でも 2027 年 4 月 1 日以降は Standard の公開割り当てに揃います（追加課金はありません）。
+
 ## 設定ファイル
 
 位置・サイズ・透明度・パネルの ON/OFF などは上記の `settings.ini` に保存されます。
